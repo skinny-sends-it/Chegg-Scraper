@@ -1,0 +1,303 @@
+@startuml PrintCraft_Class_Diagram
+
+' Style configuration
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+skinparam class {
+    BackgroundColor LightYellow
+    BorderColor Black
+    ArrowColor Black
+}
+
+' Customer and Account
+class Customer {
+    - customerId: String
+    - username: String
+    - password: String
+    - address: String
+    - paymentDetails: String
+    + register(): void
+    + login(): void
+    + updateAccount(): void
+    + placeOrder(): Order
+    + uploadFile(file: DigitalFile): void
+}
+
+' Order Management
+class Order {
+    - orderId: String
+    - orderDate: Date
+    - quantity: int
+    - material: String
+    - status: OrderStatus
+    + initiateOrder(): void
+    + verifyData(): boolean
+    + submitOrder(): void
+    + finalizeOrder(): void
+    + notifyCustomer(message: String): void
+}
+
+enum OrderStatus {
+    INITIATED
+    PENDING_DATA
+    SUBMITTED
+    PAYMENT_AUTHORIZED
+    FINALIZED
+    ON_HOLD
+    IN_PRODUCTION
+}
+
+' Product Types
+abstract class Product {
+    - productId: String
+    - productType: String
+    - basePrice: double
+    + calculatePrice(): double
+    + validateSpecifications(): boolean
+}
+
+class VisualBoard {
+    - dimensions: String
+    - finish: String
+}
+
+class InfoSheet {
+    - paperSize: String
+    - colorMode: String
+}
+
+class Binder {
+    - coverType: CoverType
+    - ringSize: String
+    - capacity: int
+}
+
+enum CoverType {
+    RIGID
+    SOFT
+}
+
+' Digital File
+class DigitalFile {
+    - fileId: String
+    - fileName: String
+    - fileFormat: String
+    - uploadDate: Date
+    - fileSize: long
+    + upload(): boolean
+    + validateFormat(): boolean
+}
+
+' Payment Processing
+class Payment {
+    - paymentId: String
+    - amount: double
+    - paymentDate: Date
+    - status: PaymentStatus
+    + authorizePayment(): boolean
+    + processPayment(): boolean
+}
+
+enum PaymentStatus {
+    PENDING
+    AUTHORIZED
+    FAILED
+    COMPLETED
+}
+
+class FinancialGateway {
+    - gatewayId: String
+    - gatewayName: String
+    - apiEndpoint: String
+    + authorizePayment(payment: Payment): boolean
+    + processTransaction(payment: Payment): boolean
+    + sendApproval(): void
+    + sendRejection(): void
+}
+
+' Production
+class ProductionOrder {
+    - productionId: String
+    - orderId: String
+    - productionDate: Date
+    - qualityStatus: QualityStatus
+    + assignToProduction(): void
+    + checkQuality(): boolean
+    + placeOnHold(): void
+    + startProduction(): void
+}
+
+enum QualityStatus {
+    PENDING_REVIEW
+    APPROVED
+    REJECTED
+    ON_HOLD
+}
+
+class ProductionOperator {
+    - operatorId: String
+    - name: String
+    - specialization: String
+    + reviewOrder(order: ProductionOrder): void
+    + checkFileQuality(file: DigitalFile): boolean
+    + approveProduction(): void
+    + rejectFile(reason: String): void
+}
+
+class FileQualityCheck {
+    - checkId: String
+    - resolution: int
+    - format: String
+    - layoutAlignment: boolean
+    - checkDate: Date
+    + validateResolution(): boolean
+    + validateFormat(): boolean
+    + validateLayout(): boolean
+}
+
+' Inventory Management
+abstract class InventoryItem {
+    - itemId: String
+    - itemName: String
+    - currentStock: int
+    - minimumThreshold: int
+    - unitPrice: double
+    + checkStockLevel(): int
+    + updateStock(quantity: int): void
+    + isBelowThreshold(): boolean
+}
+
+class PaperStock {
+    - paperType: String
+    - weight: String
+    - color: String
+}
+
+class InkCartridge {
+    - inkColor: String
+    - cartridgeType: String
+    - volume: double
+}
+
+class InventorySupervisor {
+    - supervisorId: String
+    - name: String
+    - contactInfo: String
+    + monitorInventory(): void
+    + checkStockLevels(): void
+    + triggerReplenishment(): void
+}
+
+class ReplenishmentRequest {
+    - requestId: String
+    - requestDate: Date
+    - quantity: int
+    - urgency: String
+    - status: RequestStatus
+    + issueRequest(): void
+    + sendToSupplier(): void
+    + updateStatus(status: RequestStatus): void
+}
+
+enum RequestStatus {
+    ISSUED
+    SENT
+    ACKNOWLEDGED
+    FULFILLED
+}
+
+class Supplier {
+    - supplierId: String
+    - name: String
+    - contactInfo: String
+    - supplierType: SupplierType
+    + receiveRequest(request: ReplenishmentRequest): void
+    + processOrder(): void
+    + deliverItems(): void
+}
+
+enum SupplierType {
+    PAPER_SUPPLIER
+    INK_SUPPLIER
+}
+
+' Relationships
+
+' Customer and Order
+Customer "1" -- "0..*" Order : places >
+Order "*" -- "1" Customer : belongs to <
+
+' Order and Product
+Order "1" *-- "1" Product : contains >
+
+' Product Inheritance
+Product <|-- VisualBoard
+Product <|-- InfoSheet
+Product <|-- Binder
+
+' Order and DigitalFile
+Order "1" -- "1" DigitalFile : includes >
+
+' Order and Payment
+Order "1" -- "1" Payment : has >
+
+' Payment and FinancialGateway
+Payment "*" -- "1" FinancialGateway : processed by >
+
+' Order and ProductionOrder
+Order "1" -- "0..1" ProductionOrder : generates >
+
+' ProductionOrder and ProductionOperator
+ProductionOperator "1" -- "*" ProductionOrder : reviews >
+
+' ProductionOrder and FileQualityCheck
+ProductionOrder "1" -- "1" FileQualityCheck : undergoes >
+
+' FileQualityCheck and DigitalFile
+FileQualityCheck "*" -- "1" DigitalFile : validates >
+
+' Inventory Management
+InventoryItem <|-- PaperStock
+InventoryItem <|-- InkCartridge
+
+' InventorySupervisor and InventoryItem
+InventorySupervisor "1" -- "*" InventoryItem : monitors >
+
+' InventoryItem and ReplenishmentRequest
+InventoryItem "1" -- "0..*" ReplenishmentRequest : triggers >
+
+' ReplenishmentRequest and Supplier
+ReplenishmentRequest "*" -- "1" Supplier : sent to >
+
+' Enums associations
+Order -- OrderStatus
+Payment -- PaymentStatus
+ProductionOrder -- QualityStatus
+ReplenishmentRequest -- RequestStatus
+Supplier -- SupplierType
+Binder -- CoverType
+
+note top of Customer
+  All customers must have a registered account
+  with username, password, address, and
+  payment details before placing orders.
+end note
+
+note right of Order
+  System verifies all required data
+  before allowing checkout. Notifies
+  customer if information is missing.
+end note
+
+note bottom of FinancialGateway
+  Payment authorization is sent here.
+  If successful, order is finalized;
+  otherwise, customer is notified.
+end note
+
+note left of InventoryItem
+  System automatically issues replenishment
+  requests when stock falls below threshold.
+end note
+
+@enduml
