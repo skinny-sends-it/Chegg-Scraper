@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintCraft Services - UML Class Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/plantuml-encoder@1.4.0/dist/plantuml-encoder.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            text-align: center;
+        }
+        .diagram-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+        }
+        .description {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        .class-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .class-item {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        .class-item h3 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        .class-item ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .relationship-section {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        code {
+            background: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>PrintCraft Services - UML Class Diagram</h1>
+    
+    <div class="description">
+        <h2>System Overview</h2>
+        <p>
+            PrintCraft Services is a comprehensive digital production platform for customized visual materials.
+            This class diagram represents the complete object-oriented design of the system, including all entities,
+            their attributes, methods, and relationships.
+        </p>
+    </div>
+
+    <div class="diagram-container">
+        <h2>Complete Class Diagram</h2>
+        <img src="http://www.plantuml.com/plantuml/png/~1UDgCa9gKN1DLV28goIp9ILK8IYuiIIrEBL5EJYqkKGXEBCdCprC8IKnEL5EoKpDAz5OjBk42ujIYnAJIv9p4lFIIt98pKi1IWe0" 
+             alt="PrintCraft Class Diagram" 
+             id="diagram-image">
+        <p><em>Note: The diagram is rendered using PlantUML. You can also view the source file: printcraft_class_diagram.puml</em></p>
+    </div>
+
+    <div class="description">
+        <h2>Core Classes and Their Responsibilities</h2>
+        
+        <div class="class-list">
+            <div class="class-item">
+                <h3>Customer</h3>
+                <p><strong>Purpose:</strong> Represents registered users of the platform</p>
+                <ul>
+                    <li>Manages user credentials (username, password)</li>
+                    <li>Stores address and payment details</li>
+                    <li>Creates and manages orders</li>
+                </ul>
+            </div>
+
+            <div class="class-item">
+                <h3>Order</h3>
+                <p><strong>Purpose:</strong> Central entity managing the order lifecycle</p>
+                <ul>
+                    <li>Validates required data before submission</li>
+                    <li>Tracks order status through various stages</li>
+                    <li>Notifies customers of issues</li>
+                </ul>
+            </div>
+
+            <div class="class-item">
+                <h3>Product (Abstract)</h3>
+                <p><strong>Purpose:</strong> Base class for all product types</p>
+                <ul>
+                    <li>Defines common attributes (type, material quality)</li>
+                    <li>Specialized by: Board, Sheet, Binder</li>
+                    <li>Calculates pricing based on specifications</li>
+                </ul>
+            </div>
+
+            <div class="class-item">
+                <h3>Binder</h3>
+                <p><strong>Purpose:</strong> Specialized product with cover options</p>
+                <ul>
+                    <li>Extends Product class</li>
+                    <li>Supports rigid or soft cover types</li>
+                    <li>Additional specifications (ring size, capacity)</li>
+                </ul>
+            </div>
+
+            <div class="class-item">
+                <h3>DigitalFile</h3>
+                <p><strong>Purpose:</strong> Manages uploaded PDF files</p>
+                <ul>
+                    <li>Validates file format and quality</li>
+                    <li>Checks resolution and layout alignment</li>
+                    <li>Tracks approval/rejection status</li>
+                </ul>
+            </div>
+
+            <div class="class-item">
+                <h3>Payment</h3>
+                <p><strong>Purpose:</strong> Handles payment processing</p>
+                <ul>
+                    <li>Manages payment authorization</li>
+                    <li>Tracks transaction status</li>
+                    <li>Integrates with FinancialGateway</li>
+                </ul>
+            </div>
+
+            <div class="class-item">
+                <h3>FinancialGateway</h3>
+                <p><strong>Purpose:</strong> External payment service integration</p>
+                <ul>
+                    <li>Authorizes payment transactions</li>
+                    <li>Validates payment details</li>
+                    <li>Returns approval/decline status</li>
+                </ul>
+            </div>
+
+            <div class="class-item">
+                <h3>ProductionOperator</h3>
+                <p><strong>Purpose:</strong> Quality control personnel</p>
+                <ul>
+                    <li>Reviews finalized orders</li>
+                    <li>Checks file quality (resolution, format, layout)</li>
+                    <li>Approves or rejects files with reasons</li>
+                </ul>
+            </div>
+
+            <div class="class-item">
+                <h3>InventoryItem (Abstract)</h3>
+                <p><strong>Purpose:</strong> Base class for inventory management</p>
+                <ul>
+                    <li>Tracks stock levels</li>
+                    <li>Monitors threshold levels</li>
+                    <li>Specialized by: PaperStock, InkCartridge</li>
+                </ul>
+            </div>
+
+            <div class="class-item">
+                <h3>InventorySupervisor</h3>
+                <p><strong>Purpose:</strong> Inventory monitoring personnel</p>
+                <ul>
+                    <li>Monitors material availability</li>
+                    <li>Ensures production continuity</li>
+                    <li>Reviews replenishment requests</li>
+                </ul>
+            </div>
+
+            <div class="class-item">
+                <h3>ReplenishmentRequest</h3>
+                <p><strong>Purpose:</strong> Automatic stock replenishment</p>
+                <ul>
+                    <li>Created when stock falls below threshold</li>
+                    <li>Sent to appropriate suppliers</li>
+                    <li>Tracks request status</li>
+                </ul>
+            </div>
+
+            <div class="class-item">
+                <h3>Supplier</h3>
+                <p><strong>Purpose:</strong> External material providers</p>
+                <ul>
+                    <li>Receives replenishment requests</li>
+                    <li>Processes and delivers materials</li>
+                    <li>Specialized for paper or ink supplies</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>Key Relationships</h2>
+        
+        <div class="relationship-section">
+            <h3>Association Relationships</h3>
+            <ul>
+                <li><strong>Customer ↔ Order:</strong> One customer can place multiple orders (1 to many)</li>
+                <li><strong>Order → Product:</strong> Each order contains exactly one product (composition)</li>
+                <li><strong>Order → DigitalFile:</strong> Each order includes one digital file</li>
+                <li><strong>Order → Payment:</strong> Each order requires one payment</li>
+                <li><strong>Payment → FinancialGateway:</strong> Payments are processed through the gateway</li>
+                <li><strong>ProductionOperator → Order:</strong> Operators review multiple orders</li>
+                <li><strong>InventorySupervisor → InventoryItem:</strong> Supervisor monitors multiple items</li>
+                <li><strong>InventoryItem → ReplenishmentRequest:</strong> Items trigger replenishment requests</li>
+                <li><strong>ReplenishmentRequest → Supplier:</strong> Requests are sent to suppliers</li>
+            </ul>
+        </div>
+
+        <div class="relationship-section">
+            <h3>Inheritance (Generalization) Relationships</h3>
+            <ul>
+                <li><strong>Product ← Board, Sheet, Binder:</strong> Specialized product types inherit from Product</li>
+                <li><strong>InventoryItem ← PaperStock, InkCartridge:</strong> Specialized inventory types</li>
+            </ul>
+        </div>
+
+        <div class="relationship-section">
+            <h3>Dependency Relationships</h3>
+            <ul>
+                <li><strong>Order uses ProductType, OrderStatus:</strong> Enumerations for type safety</li>
+                <li><strong>Product uses MaterialQuality:</strong> Quality specification enumeration</li>
+                <li><strong>Binder uses BinderCoverType:</strong> Cover type enumeration</li>
+                <li><strong>Payment uses PaymentStatus:</strong> Payment state enumeration</li>
+                <li><strong>DigitalFile uses FileStatus:</strong> File state enumeration</li>
+            </ul>
+        </div>
+
+        <h2>Business Process Flow</h2>
+        <ol>
+            <li><strong>Customer Registration:</strong> Customer creates account with required details</li>
+            <li><strong>Order Creation:</strong> Customer selects product type, quantity, material quality, and uploads PDF</li>
+            <li><strong>Data Validation:</strong> System verifies all required order and account data</li>
+            <li><strong>Payment Authorization:</strong> Payment sent to FinancialGateway for approval</li>
+            <li><strong>Order Finalization:</strong> If payment succeeds, order is finalized</li>
+            <li><strong>Quality Check:</strong> ProductionOperator reviews file quality</li>
+            <li><strong>Production:</strong> Approved orders sent to ProductionSystem</li>
+            <li><strong>Inventory Management:</strong> InventorySupervisor monitors stock levels</li>
+            <li><strong>Auto-Replenishment:</strong> System creates ReplenishmentRequests when needed</li>
+        </ol>
+
+        <h2>Design Patterns Applied</h2>
+        <ul>
+            <li><strong>Strategy Pattern:</strong> Different product types with varying pricing calculations</li>
+            <li><strong>State Pattern:</strong> Order status transitions (Draft → Pending → Finalized → Production)</li>
+            <li><strong>Observer Pattern:</strong> Inventory monitoring and automatic replenishment triggers</li>
+            <li><strong>Factory Pattern:</strong> Product creation based on ProductType</li>
+            <li><strong>Template Method:</strong> Abstract Product class with specialized implementations</li>
+        </ul>
+
+        <h2>Enumerations for Type Safety</h2>
+        <ul>
+            <li><code>ProductType</code>: BOARD, SHEET, BINDER</li>
+            <li><code>MaterialQuality</code>: STANDARD, PREMIUM, DELUXE</li>
+            <li><code>BinderCoverType</code>: RIGID, SOFT</li>
+            <li><code>OrderStatus</code>: DRAFT, PENDING_VALIDATION, AWAITING_PAYMENT, PAYMENT_FAILED, FINALIZED, IN_PRODUCTION, ON_HOLD, COMPLETED</li>
+            <li><code>PaymentStatus</code>: PENDING, AUTHORIZED, DECLINED, COMPLETED</li>
+            <li><code>FileStatus</code>: UPLOADED, UNDER_REVIEW, APPROVED, REJECTED</li>
+            <li><code>InventoryItemType</code>: PAPER_STOCK, INK_CARTRIDGE</li>
+        </ul>
+    </div>
+
+    <div class="description">
+        <h2>How to Use This Diagram</h2>
+        <p>
+            The PlantUML source file (<code>printcraft_class_diagram.puml</code>) can be:
+        </p>
+        <ul>
+            <li>Rendered using PlantUML online editor: <a href="http://www.plantuml.com/plantuml/" target="_blank">plantuml.com</a></li>
+            <li>Integrated into documentation tools (Confluence, GitLab, GitHub)</li>
+            <li>Exported to PNG, SVG, or PDF formats</li>
+            <li>Used with IDE plugins (VS Code, IntelliJ IDEA)</li>
+        </ul>
+    </div>
+</body>
+</html>

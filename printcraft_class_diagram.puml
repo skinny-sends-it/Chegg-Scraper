@@ -1,0 +1,286 @@
+@startuml PrintCraft Services Class Diagram
+
+' Enumerations
+enum ProductType {
+  BOARD
+  SHEET
+  BINDER
+}
+
+enum MaterialQuality {
+  STANDARD
+  PREMIUM
+  DELUXE
+}
+
+enum BinderCoverType {
+  RIGID
+  SOFT
+}
+
+enum OrderStatus {
+  DRAFT
+  PENDING_VALIDATION
+  AWAITING_PAYMENT
+  PAYMENT_FAILED
+  FINALIZED
+  IN_PRODUCTION
+  ON_HOLD
+  COMPLETED
+}
+
+enum PaymentStatus {
+  PENDING
+  AUTHORIZED
+  DECLINED
+  COMPLETED
+}
+
+enum FileStatus {
+  UPLOADED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum InventoryItemType {
+  PAPER_STOCK
+  INK_CARTRIDGE
+}
+
+' Main Classes
+class Customer {
+  - customerId: String
+  - username: String
+  - password: String
+  - address: String
+  - paymentDetails: String
+  - registrationDate: Date
+  + register(): boolean
+  + login(): boolean
+  + updateAccount(): void
+  + updateAddress(address: String): void
+  + updatePaymentDetails(details: String): void
+  + createOrder(): Order
+  + viewOrders(): List<Order>
+}
+
+class Order {
+  - orderId: String
+  - orderDate: Date
+  - quantity: int
+  - status: OrderStatus
+  - totalAmount: double
+  + validateOrder(): boolean
+  + checkRequiredData(): boolean
+  + submit(): boolean
+  + finalize(): void
+  + placeOnHold(): void
+  + notifyCustomer(message: String): void
+}
+
+abstract class Product {
+  - productId: String
+  - productType: ProductType
+  - materialQuality: MaterialQuality
+  - pricePerUnit: double
+  + calculatePrice(quantity: int): double
+  + getSpecifications(): String
+}
+
+class Board {
+  - dimensions: String
+  - thickness: double
+  + calculatePrice(quantity: int): double
+}
+
+class Sheet {
+  - paperSize: String
+  - weight: double
+  + calculatePrice(quantity: int): double
+}
+
+class Binder {
+  - coverType: BinderCoverType
+  - ringSize: String
+  - capacity: int
+  + calculatePrice(quantity: int): double
+  + setCoverType(type: BinderCoverType): void
+}
+
+class DigitalFile {
+  - fileId: String
+  - fileName: String
+  - fileFormat: String
+  - uploadDate: Date
+  - fileSize: long
+  - status: FileStatus
+  - rejectionReason: String
+  + upload(): boolean
+  + validate(): boolean
+  + checkResolution(): boolean
+  + checkFormat(): boolean
+  + checkLayoutAlignment(): boolean
+}
+
+class Payment {
+  - paymentId: String
+  - amount: double
+  - paymentDate: Date
+  - status: PaymentStatus
+  - transactionId: String
+  + authorize(): boolean
+  + process(): boolean
+  + getStatus(): PaymentStatus
+}
+
+class FinancialGateway {
+  - gatewayId: String
+  - gatewayName: String
+  - apiEndpoint: String
+  + authorizePayment(payment: Payment): boolean
+  + processTransaction(payment: Payment): boolean
+  + validatePaymentDetails(details: String): boolean
+}
+
+class ProductionOperator {
+  - operatorId: String
+  - name: String
+  - employeeId: String
+  + reviewOrder(order: Order): boolean
+  + checkFileQuality(file: DigitalFile): boolean
+  + approveFile(file: DigitalFile): void
+  + rejectFile(file: DigitalFile, reason: String): void
+  + sendToProduction(order: Order): void
+}
+
+class InventorySupervisor {
+  - supervisorId: String
+  - name: String
+  - employeeId: String
+  + monitorInventory(): void
+  + checkStockLevels(): List<InventoryItem>
+  + reviewReplenishmentRequests(): void
+}
+
+class InventoryItem {
+  - itemId: String
+  - itemType: InventoryItemType
+  - itemName: String
+  - currentStock: int
+  - thresholdLevel: int
+  - unitPrice: double
+  + checkStockLevel(): boolean
+  + updateStock(quantity: int): void
+  + isReplenishmentNeeded(): boolean
+}
+
+class PaperStock {
+  - paperType: String
+  - weight: int
+  - color: String
+}
+
+class InkCartridge {
+  - inkColor: String
+  - capacity: int
+  - cartridgeModel: String
+}
+
+class Supplier {
+  - supplierId: String
+  - supplierName: String
+  - contactInfo: String
+  - address: String
+  - supplierType: String
+  + receiveReplenishmentRequest(request: ReplenishmentRequest): void
+  + processOrder(): boolean
+  + deliverMaterials(): void
+}
+
+class ReplenishmentRequest {
+  - requestId: String
+  - requestDate: Date
+  - quantity: int
+  - urgency: String
+  - status: String
+  + create(): boolean
+  + send(): void
+  + track(): String
+}
+
+class ProductionSystem {
+  - systemId: String
+  + receiveOrder(order: Order): void
+  + startProduction(order: Order): void
+  + trackProgress(orderId: String): String
+  + completeProduction(order: Order): void
+}
+
+' Relationships
+
+' Customer and Order
+Customer "1" -- "0..*" Order : places >
+Order "*" -- "1" Customer : belongs to <
+
+' Order and Product
+Order "1" *-- "1" Product : contains >
+
+' Product Inheritance
+Product <|-- Board
+Product <|-- Sheet
+Product <|-- Binder
+
+' Order and DigitalFile
+Order "1" -- "1" DigitalFile : includes >
+
+' Order and Payment
+Order "1" -- "1" Payment : requires >
+
+' Payment and FinancialGateway
+Payment "*" -- "1" FinancialGateway : processed by >
+
+' ProductionOperator and Order
+ProductionOperator "1" -- "*" Order : reviews >
+
+' ProductionOperator and DigitalFile
+ProductionOperator "1" -- "*" DigitalFile : checks quality >
+
+' InventorySupervisor and InventoryItem
+InventorySupervisor "1" -- "*" InventoryItem : monitors >
+
+' InventoryItem Inheritance
+InventoryItem <|-- PaperStock
+InventoryItem <|-- InkCartridge
+
+' InventoryItem and ReplenishmentRequest
+InventoryItem "1" -- "0..*" ReplenishmentRequest : triggers >
+
+' ReplenishmentRequest and Supplier
+ReplenishmentRequest "*" -- "1" Supplier : sent to >
+
+' ProductionSystem and Order
+ProductionSystem "1" -- "*" Order : processes >
+
+' Order and ProductType (uses)
+Order ..> ProductType : uses
+
+' Order and OrderStatus (uses)
+Order ..> OrderStatus : uses
+
+' Product and MaterialQuality (uses)
+Product ..> MaterialQuality : uses
+
+' Binder and BinderCoverType (uses)
+Binder ..> BinderCoverType : uses
+
+' Payment and PaymentStatus (uses)
+Payment ..> PaymentStatus : uses
+
+' DigitalFile and FileStatus (uses)
+DigitalFile ..> FileStatus : uses
+
+' InventoryItem and InventoryItemType (uses)
+InventoryItem ..> InventoryItemType : uses
+
+@enduml
